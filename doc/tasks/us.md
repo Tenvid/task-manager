@@ -1,0 +1,9 @@
+- [x] US-tasks-1: As a user I want to create a task with a title so that I can keep track of what I have to do.
+  - [x] T-1: Creating a task returns a Task. (`test_create_task_returns_a_task`)
+  - [x] T-2: The task keeps the given title. (`test_create_task_keeps_the_given_title`)
+  - [x] T-3: The task has an integer id. (`test_create_task_has_an_integer_id`)
+  - [x] T-4: Different tasks get different ids. (`test_create_task_gives_different_ids_to_different_tasks`)
+  - [x] T-5: An empty title is rejected with ValueError. (`test_create_task_with_invalid_title_raises_value_error[empty]`)
+  - [x] T-6: A blank title is rejected with ValueError. (`test_create_task_with_invalid_title_raises_value_error[blank]`)
+  - [x] T-7: The title is trimmed of surrounding whitespace. (`test_create_task_trims_surrounding_whitespace_from_title`)
+  - [x] T-8: A None title is rejected with TypeError. (`test_create_task_with_none_title_raises_type_error`)
