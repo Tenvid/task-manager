@@ -45,6 +45,7 @@ Every US is one line in a markdown list, unchecked when created:
 - `<n>`: next consecutive number within that file (start at 1; never reuse a number).
 - The `so that <value>` part is optional; include it only if it adds information.
 - Mark `[x]` only when the US is fully completed (tests green and refactored), and only when the user confirms it.
+- A new US is written **without** T lines. The indented sub-list of tasks (`  - [ ] T-<m>: <behaviour>.`) is the test plan of the US: `tdd-test-cycle` proposes it, after the lib decision, and writes it once the user approves. Never write T lines from this skill.
 
 Examples:
 
@@ -69,7 +70,7 @@ When a lib is created (this happens later, after the new-lib-vs-existing-lib dec
 
 1. Move its US from root `us.md` to `doc/<lib>/us.md`.
 2. Remove them from root `us.md`.
-3. Rename ids from `US-temp-<n>` to `US-<lib>-<n>`, renumbering so the numbers are consecutive within the lib file.
+3. Rename ids from `US-temp-<n>` to `US-<lib>-<n>`, renumbering so the numbers are consecutive within the lib file. Any T lines under a US move with it and keep their ids (they are local to the US).
 
 Only do this when asked or when the lib has just been created in the current step.
 

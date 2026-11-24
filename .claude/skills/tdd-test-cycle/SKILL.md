@@ -24,11 +24,12 @@ Takes **one** test from nothing to refactored, one phase at a time, following `.
    - Does it need behaviour changes in more than one lib? → new lib.
    - Otherwise → add to a pre-existing lib.
 
-   Once approved and the lib exists, move its US from root `us.md` to `doc/<lib>/us.md` and rename the ids (`US-temp-<n>` → `US-<lib>-<n>`, renumbered consecutively).
+   Once approved and the lib exists, move its US from root `us.md` to `doc/<lib>/us.md` and rename the ids (`US-temp-<n>` → `US-<lib>-<n>`, renumbered consecutively). Its T lines move with it and keep their ids.
 
-3. **Pick the test.** Choose the single next test that moves the US forward in the smallest possible step. Say in one sentence what behaviour it checks. If a previous test of this US exists, make the new one complement it rather than repeat it.
-4. **Paths** (mirror rule): `src/<lib>/a.py` ↔ `test/<lib>/test_a.py`. Exceptions: `__init__.py` has no tests; `__main__.py` is tested in `test_main.py`. `src/task_manager` only wires libs and holds no logic, so logic goes in a lib.
-5. **Test runner.** Check `pyproject.toml` for how tests run. If no test framework is configured, tell the user and ask before adding one. Do not install anything silently.
+3. **Plan the T list.** If the US has no T lines yet in its `us.md`, propose the list now: the behaviours (T) that its tests will verify, in the order you plan to do them, using the format `  - [ ] T-<m>: <behaviour>.` and local ids. **Stop for the user's approval** and, once approved, write it unchecked under the US. The user can add, remove or reword T at any time; if a need appears while working that is not in the list, ask whether a T has to be added instead of adding it silently.
+4. **Pick the test.** Choose the single next test that moves the US forward in the smallest possible step, taken from the first unchecked T. Say in one sentence which T and what behaviour it checks. If a previous test of this US exists, make the new one complement it rather than repeat it.
+5. **Paths** (mirror rule): `src/<lib>/a.py` ↔ `test/<lib>/test_a.py`. Exceptions: `__init__.py` has no tests; `__main__.py` is tested in `test_main.py`. `src/task_manager` only wires libs and holds no logic, so logic goes in a lib.
+6. **Test runner.** Check `pyproject.toml` for how tests run. If no test framework is configured, tell the user and ask before adding one. Do not install anything silently.
 
 ## Phase 1: RED
 
@@ -54,10 +55,11 @@ Takes **one** test from nothing to refactored, one phase at a time, following `.
 
 ## After the refactor is approved
 
-1. The test is done. Ask the user whether the **US is now complete** or whether another test is needed.
+1. The test is done. **Update the T in the US's `us.md`**: add the test name next to its T, e.g. ``  - [ ] T-<m>: <behaviour>. (`<test_name>`) ``. If the T needs several tests, list them all. If a parametrized test covers several business rules, each rule has its own T pointing to its case (`<test_name>[<case_id>]`). Mark the T `[x]` **only when all the tests of that T have their refactor approved**; if more tests are still needed for it, leave it `[ ]`. Mention the change in your report.
+2. Ask the user whether the **US is now complete** or whether another test is needed.
    - Another test needed: propose the next one (one only) and start a new cycle at RED.
    - US complete: with the user's confirmation, mark it `[x]` in its `us.md`.
-2. **STOP** at this breakpoint ("after completing a US") and wait for the user before starting anything new.
+3. **STOP** at this breakpoint ("after completing a US") and wait for the user before starting anything new.
 
 ## Output style
 
