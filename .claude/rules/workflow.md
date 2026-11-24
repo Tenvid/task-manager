@@ -33,3 +33,4 @@ This project will follow a strict TDD philosophy and also follow the notes below
   - After deciding if we will create a new lib/use a pre-existent lib
 
 - Slower is better than faster, you will suggest just one US/test/function at a time
+- If during the process of a feature a new problem/change appears, it has to be contemplated and you must ask the user if a new task should be done for the current US
