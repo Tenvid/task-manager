@@ -1,23 +1,19 @@
 from dataclasses import dataclass
-from itertools import count
-
-_ids = count()
 
 
 @dataclass
 class Task:
-    id: int
+    id: int | None
     title: str
 
-
-def _validate_title(title: str) -> None:
-    if not title:
-        raise ValueError
+    def __post_init__(self) -> None:
+        title = self.title.strip()
+        if not title:
+            raise ValueError
+        self.title = title
 
 
 def create_task(title: str | None) -> Task:
     if title is None:
         raise TypeError
-    title = title.strip()
-    _validate_title(title)
-    return Task(next(_ids), title)
+    return Task(id=None, title=title)
