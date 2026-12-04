@@ -1,0 +1,9 @@
+- [x] US-repositories-1: As a user I want my created tasks to be saved so that I can find them again later.
+  - [x] T-1: The repository contract cannot be instantiated directly. (`test_task_repository_cannot_be_instantiated`)
+  - [x] T-2: The in-memory repository is a TaskRepository. (`test_in_memory_task_repository_is_a_task_repository`)
+  - [x] T-3: Saving a task assigns it an id. (`test_save_assigns_an_id_to_the_task`)
+  - [x] T-4: Each saved task gets a different id. (`test_each_saved_task_gets_a_different_id`)
+  - [x] T-5: A saved task can be found again by its id, with the same data it was saved with. (`test_saved_task_can_be_found_by_its_id`)
+  - [x] T-6: Looking for an id that was never saved returns None. (`test_get_returns_none_for_an_id_that_was_never_saved`)
+  - [x] T-7: All saved tasks can be listed, in the order they were saved. (`test_get_all_returns_saved_tasks_in_the_order_they_were_saved`)
+  - [x] T-8: Saving does not modify the given task. (`test_save_does_not_modify_the_given_task`)

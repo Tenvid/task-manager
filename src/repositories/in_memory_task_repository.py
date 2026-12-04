@@ -1,0 +1,22 @@
+from dataclasses import replace
+
+from repositories.task_repository import TaskRepository
+from tasks.task import Task
+
+
+class InMemoryTaskRepository(TaskRepository):
+    def __init__(self) -> None:
+        self._last_id = 0
+        self._tasks: dict[int, Task] = {}
+
+    def save(self, task: Task) -> Task:
+        self._last_id += 1
+        saved_task = replace(task, id=self._last_id)
+        self._tasks[saved_task.id] = saved_task
+        return saved_task
+
+    def get(self, task_id: int) -> Task | None:
+        return self._tasks.get(task_id)
+
+    def get_all(self) -> list[Task]:
+        return list(self._tasks.values())
