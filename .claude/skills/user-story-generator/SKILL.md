@@ -45,6 +45,7 @@ Every US is one line in a markdown list, unchecked when created:
 - `<n>`: next consecutive number within that file (start at 1; never reuse a number).
 - The `so that <value>` part is optional; include it only if it adds information.
 - Mark `[x]` only when the US is fully completed (tests green and refactored), and only when the user confirms it.
+- Separate each US (with its T lines) from the previous one with a blank line.
 - A new US is written **without** T lines. The indented sub-list of tasks (`  - [ ] T-<m>: <behaviour>.`) is the test plan of the US: `tdd-test-cycle` proposes it, after the lib decision, and writes it once the user approves. Never write T lines from this skill.
 
 Examples:
