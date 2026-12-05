@@ -14,7 +14,9 @@ Main project files and folders
 - `CLAUDE.md`: Agent main source of truth. It will guide the agent in order to know what tools it should use for a task
 - `pyproject.toml`: Project config
 - `.claude`: Agent tools (rules, agents and skills)
-- `doc/`: Contains documentation related to development. Currently just user stories for each lib. There is a folder for each lib. E.g: `doc/<lib>/us.md`
+- `doc/`: Contains documentation related to development:
+  - User stories for each lib, in a folder per lib. E.g: `doc/<lib>/us.md`
+  - Architecture decision records in `doc/adr/`. E.g: `doc/adr/0001-immutable-domain-objects.md`
 - `us.md`: File that contains user stories that have not been assigned to a lib. It should stay empty between features, if a user story appears on it, it means that there is something that has not been finished
 
 ## Tree
@@ -27,6 +29,7 @@ Main project files and folders
     │   ├── rules/
     │   └── skills/
     ├── doc/
+    │   └── adr/
     ├── src/
     │   └── task_manager/
     │       ├── __main__.py
