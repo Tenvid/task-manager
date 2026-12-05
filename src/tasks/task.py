@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 
-@dataclass
+@dataclass(frozen=True)
 class Task:
     id: int | None
     title: str
@@ -10,7 +10,8 @@ class Task:
         title = self.title.strip()
         if not title:
             raise ValueError
-        self.title = title
+        # Task is frozen: bypass it once to store the normalised title.
+        object.__setattr__(self, "title", title)
 
 
 def create_task(title: str | None) -> Task:

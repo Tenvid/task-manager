@@ -7,3 +7,6 @@
   - [x] T-7: The title is trimmed of surrounding whitespace. (`test_task_trims_surrounding_whitespace_from_title`)
   - [x] T-9: A Task cannot be built with an invalid title, whichever way it is created. (`test_task_with_invalid_title_raises_value_error[empty]`, `test_task_with_invalid_title_raises_value_error[blank]`, `test_task_trims_surrounding_whitespace_from_title`)
   - [x] T-10: `create_task` rejects a None title with TypeError. (`test_create_task_with_none_title_raises_type_error`)
+
+- [x] US-tasks-2: As a user I want my tasks to change only when I save a change so that what I find again is exactly what I saved.
+  - [x] T-1: A task cannot be modified once it is built. (`test_task_cannot_be_modified_once_built[title]`, `test_task_cannot_be_modified_once_built[id]`)

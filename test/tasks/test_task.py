@@ -1,3 +1,5 @@
+from dataclasses import FrozenInstanceError
+
 import pytest
 
 from tasks.task import Task, create_task
@@ -61,3 +63,15 @@ def test_create_task_with_none_title_raises_type_error():
     # Act / Assert
     with pytest.raises(TypeError):
         create_task(title)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"), [("title", "Buy bread"), ("id", 2)], ids=["title", "id"]
+)
+def test_task_cannot_be_modified_once_built(field, value):
+    # Arrange
+    task = Task(1, "Buy milk")
+
+    # Act / Assert
+    with pytest.raises(FrozenInstanceError):
+        setattr(task, field, value)
