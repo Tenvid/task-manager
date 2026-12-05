@@ -1,6 +1,6 @@
 ---
 name: tdd-test-cycle
-description: Drives one test through the full TDD cycle (red, green, refactor) for a user story of the task-manager project, stopping for the user's approval after each phase. Use when the user asks to create a test, start the TDD cycle, continue with the next test, or work on an already-defined user story. Requires an existing user story; if there is none, use use-story-generator first.
+description: Drives one test through the full TDD cycle (red, green, refactor) for a user story of the task-manager project, stopping for the user's approval after each phase. Use when the user asks to create a test, start the TDD cycle, continue with the next test, or work on an already-defined user story. Requires an existing user story; if there is none, use user-story-generator first.
 ---
 
 # TDD Test Cycle
@@ -18,7 +18,7 @@ Takes **one** test from nothing to refactored, one phase at a time, following `.
 
 ## Step 0: Preconditions (check before anything else)
 
-1. **Identify the US.** Read the relevant `us.md` (root `us.md` for `temp`, or `doc/<lib>/us.md`). If the user has not named one, ask which. If no US exists, stop and suggest `use-story-generator`.
+1. **Identify the US.** Read the relevant `us.md` (root `us.md` for `temp`, or `doc/<lib>/us.md`). If the user has not named one, ask which. If no US exists, stop and suggest `user-story-generator`.
 2. **Lib decision.** If the US has lib id `temp`, the new-lib-vs-existing-lib decision is still pending. Do it now and **stop for approval** (mandatory breakpoint) before writing any test. Ask the two rule questions:
    - Is it a completely new feature unrelated to previous code? → new lib.
    - Does it need behaviour changes in more than one lib? → new lib.

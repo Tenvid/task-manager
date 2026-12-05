@@ -1,5 +1,5 @@
 ---
-name: use-story-generator
+name: user-story-generator
 description: Generates and records a single user story (US) for the task-manager project, following the project's TDD workflow. Use when the user asks to define, propose, add or write a user story, or when starting a new feature/step and no US exists for it yet. Does NOT write tests or code.
 ---
 
