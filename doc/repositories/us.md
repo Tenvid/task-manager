@@ -20,4 +20,17 @@
   - [x] T-3: Deleting an id that is not saved (never saved or already deleted) is rejected with KeyError. (`test_delete_rejects_an_id_that_was_never_saved`, `test_delete_rejects_an_id_that_was_already_deleted`)
   - [x] T-4: The id of a deleted task is not reused for new tasks. (`test_save_does_not_reuse_the_id_of_a_deleted_task`)
 
-- [ ] US-repositories-4: As a user I want to search my saved tasks by title so that I can quickly find the ones I am looking for.
+- [x] US-repositories-4: As a user I want to search my saved tasks by title so that I can quickly find the ones I am looking for.
+  - [x] T-1: Searching with the exact title of a saved task returns that task. (`test_search_with_the_exact_title_returns_that_task`)
+  - [x] T-2: Tasks whose title does not match the query are not returned. (`test_search_does_not_return_tasks_whose_title_does_not_match`)
+  - [x] T-3: A task matches when the query characters appear in its title in the same order, even if they are not contiguous (e.g. `cmpr` finds "comprar pan"). (`test_search_matches_query_characters_in_order_even_if_not_contiguous`)
+  - [x] T-4: A task does not match when the query characters appear in its title in a different order. (`test_search_does_not_match_query_characters_in_a_different_order`)
+  - [x] T-5: The search is case-insensitive (e.g. `PAN` finds "comprar pan"). (`test_search_is_case_insensitive[uppercase_query]`, `test_search_is_case_insensitive[uppercase_title]`)
+  - [x] T-6: Case is compared with Unicode case folding, so letters that are the same when caseless match (e.g. `strasse` finds "Straße", `fiesta` finds "ﬁesta" and `οδοσ` finds "ΟΔΟΣ"). (`test_search_compares_case_with_unicode_case_folding[sharp_s]`, `test_search_compares_case_with_unicode_case_folding[ligature]`, `test_search_compares_case_with_unicode_case_folding[final_sigma]`)
+  - [x] T-7: The search ignores accents, both in the query and in the title (e.g. `cafe` finds "Café" and `café` finds "Cafe"). (`test_search_ignores_accents[accent_in_title]`, `test_search_ignores_accents[accent_in_query]`)
+  - [x] T-8: The ñ is not treated as an n with an accent (e.g. `nino` does not find "Niño" and `niño` does not find "Nino"). (`test_search_does_not_treat_enye_as_an_accented_n[enye_in_title]`, `test_search_does_not_treat_enye_as_an_accented_n[enye_in_query]`)
+  - [x] T-9: The ñ is kept distinct from the n whether it is written as one character or as an n with a combining tilde. (`test_search_does_not_treat_decomposed_enye_as_an_accented_n[decomposed_enye_in_title]`, `test_search_does_not_treat_decomposed_enye_as_an_accented_n[decomposed_enye_in_query]`)
+  - [x] T-10: Whitespace splits the query into terms, and a task matches when its title matches every term, in any order (e.g. `pan comp` finds "comprar pan"). (`test_search_matches_every_term_of_the_query_in_any_order`)
+  - [x] T-11: A task that matches only some of the terms is not returned. (`test_search_does_not_return_tasks_that_match_only_some_terms`)
+  - [x] T-12: Matching tasks are returned in the order they were saved. (`test_search_returns_matching_tasks_in_the_order_they_were_saved`)
+  - [x] T-13: An empty or blank query returns all saved tasks. (`test_search_with_an_empty_or_blank_query_returns_all_saved_tasks[empty]`, `test_search_with_an_empty_or_blank_query_returns_all_saved_tasks[blank]`)

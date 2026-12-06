@@ -192,3 +192,180 @@ def test_save_does_not_reuse_the_id_of_a_deleted_task(repository):
 
     # Assert
     assert new_task.id != deleted_task.id
+
+
+def test_search_with_the_exact_title_returns_that_task(repository):
+    # Arrange
+    saved_task = repository.save(create_task("Buy milk"))
+
+    # Act
+    found_tasks = repository.search("Buy milk")
+
+    # Assert
+    assert found_tasks == [saved_task]
+
+
+def test_search_does_not_return_tasks_whose_title_does_not_match(repository):
+    # Arrange
+    matching_task = repository.save(create_task("Buy milk"))
+    repository.save(create_task("Walk the dog"))
+
+    # Act
+    found_tasks = repository.search("Buy milk")
+
+    # Assert
+    assert found_tasks == [matching_task]
+
+
+def test_search_matches_query_characters_in_order_even_if_not_contiguous(repository):
+    # Arrange
+    saved_task = repository.save(create_task("comprar pan"))
+
+    # Act
+    found_tasks = repository.search("cmpr")
+
+    # Assert
+    assert found_tasks == [saved_task]
+
+
+def test_search_does_not_match_query_characters_in_a_different_order(repository):
+    # Arrange
+    repository.save(create_task("pan"))
+
+    # Act
+    found_tasks = repository.search("nap")
+
+    # Assert
+    assert found_tasks == []
+
+
+@pytest.mark.parametrize(
+    ("title", "query"),
+    [("comprar pan", "PAN"), ("COMPRAR PAN", "pan")],
+    ids=["uppercase_query", "uppercase_title"],
+)
+def test_search_is_case_insensitive(repository, title, query):
+    # Arrange
+    saved_task = repository.save(create_task(title))
+
+    # Act
+    found_tasks = repository.search(query)
+
+    # Assert
+    assert found_tasks == [saved_task]
+
+
+@pytest.mark.parametrize(
+    ("title", "query"),
+    [("Straße", "strasse"), ("ﬁesta", "fiesta"), ("ΟΔΟΣ", "οδοσ")],
+    ids=["sharp_s", "ligature", "final_sigma"],
+)
+def test_search_compares_case_with_unicode_case_folding(repository, title, query):
+    # Arrange
+    saved_task = repository.save(create_task(title))
+
+    # Act
+    found_tasks = repository.search(query)
+
+    # Assert
+    assert found_tasks == [saved_task]
+
+
+@pytest.mark.parametrize(
+    ("title", "query"),
+    [("café", "cafe"), ("cafe", "café")],
+    ids=["accent_in_title", "accent_in_query"],
+)
+def test_search_ignores_accents(repository, title, query):
+    # Arrange
+    saved_task = repository.save(create_task(title))
+
+    # Act
+    found_tasks = repository.search(query)
+
+    # Assert
+    assert found_tasks == [saved_task]
+
+
+@pytest.mark.parametrize(
+    ("title", "query"),
+    [("niño", "nino"), ("nino", "niño")],
+    ids=["enye_in_title", "enye_in_query"],
+)
+def test_search_does_not_treat_enye_as_an_accented_n(repository, title, query):
+    # Arrange
+    repository.save(create_task(title))
+
+    # Act
+    found_tasks = repository.search(query)
+
+    # Assert
+    assert found_tasks == []
+
+
+@pytest.mark.parametrize(
+    ("title", "query"),
+    [("niño", "nino"), ("nino", "niño")],
+    ids=["decomposed_enye_in_title", "decomposed_enye_in_query"],
+)
+def test_search_does_not_treat_decomposed_enye_as_an_accented_n(
+    repository, title, query
+):
+    # Arrange
+    repository.save(create_task(title))
+
+    # Act
+    found_tasks = repository.search(query)
+
+    # Assert
+    assert found_tasks == []
+
+
+def test_search_matches_every_term_of_the_query_in_any_order(repository):
+    # Arrange
+    saved_task = repository.save(create_task("comprar pan"))
+
+    # Act
+    found_tasks = repository.search("pan comp")
+
+    # Assert
+    assert found_tasks == [saved_task]
+
+
+def test_search_does_not_return_tasks_that_match_only_some_terms(repository):
+    # Arrange
+    repository.save(create_task("comprar pan"))
+
+    # Act
+    found_tasks = repository.search("pan leche")
+
+    # Assert
+    assert found_tasks == []
+
+
+def test_search_returns_matching_tasks_in_the_order_they_were_saved(repository):
+    # Arrange
+    first_matching_task = repository.save(create_task("pan de molde"))
+    repository.save(create_task("lavar el coche"))
+    second_matching_task = repository.save(create_task("comprar pan"))
+
+    # Act
+    found_tasks = repository.search("pan")
+
+    # Assert
+    assert found_tasks == [first_matching_task, second_matching_task]
+
+
+@pytest.mark.parametrize("query", ["", "   "], ids=["empty", "blank"])
+def test_search_with_an_empty_or_blank_query_returns_all_saved_tasks(
+    repository, query
+):
+    # Arrange
+    first_saved_task = repository.save(create_task("comprar pan"))
+    second_saved_task = repository.save(create_task("lavar el coche"))
+
+    # Act
+    found_tasks = repository.search(query)
+
+    # Assert
+    assert found_tasks == [first_saved_task, second_saved_task]
