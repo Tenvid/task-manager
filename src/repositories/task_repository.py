@@ -15,3 +15,7 @@ class TaskRepository(ABC):
     @abstractmethod
     def get_all(self) -> list[Task]:
         pass
+
+    @abstractmethod
+    def delete(self, task_id: int) -> None:
+        pass

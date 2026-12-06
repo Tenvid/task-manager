@@ -13,3 +13,11 @@
   - [x] T-2: A task found by its id after saving a change has the changed data. (`test_saved_change_can_be_found_by_its_id`)
   - [x] T-3: Saving a change does not add a new task; get_all lists it in its original position. (`test_saving_a_change_keeps_the_task_in_its_original_position`)
   - [x] T-4: Saving a task whose id was never saved is rejected with KeyError. (`test_save_rejects_a_task_whose_id_was_never_saved`)
+
+- [x] US-repositories-3: As a user I want to delete a saved task so that it no longer appears among my tasks.
+  - [x] T-1: A deleted task can no longer be found by its id. (`test_deleted_task_can_no_longer_be_found_by_its_id`)
+  - [x] T-2: A deleted task no longer appears in get_all, and the remaining tasks keep their order. (`test_get_all_returns_the_remaining_tasks_in_order_after_a_delete`)
+  - [x] T-3: Deleting an id that is not saved (never saved or already deleted) is rejected with KeyError. (`test_delete_rejects_an_id_that_was_never_saved`, `test_delete_rejects_an_id_that_was_already_deleted`)
+  - [x] T-4: The id of a deleted task is not reused for new tasks. (`test_save_does_not_reuse_the_id_of_a_deleted_task`)
+
+- [ ] US-repositories-4: As a user I want to search my saved tasks by title so that I can quickly find the ones I am looking for.

@@ -31,3 +31,6 @@ class InMemoryTaskRepository(TaskRepository):
 
     def get_all(self) -> list[Task]:
         return list(self._tasks.values())
+
+    def delete(self, task_id: int) -> None:
+        del self._tasks[task_id]

@@ -136,3 +136,59 @@ def test_save_rejects_a_task_whose_id_was_never_saved(repository):
     # Act / Assert
     with pytest.raises(KeyError):
         repository.save(task)
+
+
+def test_deleted_task_can_no_longer_be_found_by_its_id(repository):
+    # Arrange
+    saved_task = repository.save(create_task("Buy milk"))
+
+    # Act
+    repository.delete(saved_task.id)
+
+    # Assert
+    assert repository.get(saved_task.id) is None
+
+
+def test_get_all_returns_the_remaining_tasks_in_order_after_a_delete(repository):
+    # Arrange
+    first_saved_task = repository.save(create_task("Buy milk"))
+    second_saved_task = repository.save(create_task("Buy bread"))
+    third_saved_task = repository.save(create_task("Buy eggs"))
+    repository.delete(second_saved_task.id)
+
+    # Act
+    tasks = repository.get_all()
+
+    # Assert
+    assert tasks == [first_saved_task, third_saved_task]
+
+
+def test_delete_rejects_an_id_that_was_never_saved(repository):
+    # Arrange
+    unknown_id = 1
+
+    # Act / Assert
+    with pytest.raises(KeyError):
+        repository.delete(unknown_id)
+
+
+def test_delete_rejects_an_id_that_was_already_deleted(repository):
+    # Arrange
+    saved_task = repository.save(create_task("Buy milk"))
+    repository.delete(saved_task.id)
+
+    # Act / Assert
+    with pytest.raises(KeyError):
+        repository.delete(saved_task.id)
+
+
+def test_save_does_not_reuse_the_id_of_a_deleted_task(repository):
+    # Arrange
+    deleted_task = repository.save(create_task("Buy milk"))
+    repository.delete(deleted_task.id)
+
+    # Act
+    new_task = repository.save(create_task("Buy bread"))
+
+    # Assert
+    assert new_task.id != deleted_task.id
