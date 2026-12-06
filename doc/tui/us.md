@@ -1,0 +1,10 @@
+- [x] US-tui-1: As a user I want to open the list of my tasks from a start screen so that I can see what I have to do.
+  - [x] T-1: When the app starts it shows the start screen with the "List" option and its key (`l`). (`test_start_screen_shows_each_option_with_its_key[list]`)
+  - [x] T-2: The start screen shows the quit option (`q`), and pressing `q` closes the app. (`test_start_screen_shows_each_option_with_its_key[quit]`, `test_pressing_q_on_the_start_screen_closes_the_app`)
+  - [x] T-3: Pressing `l` on the start screen opens the task list. (`test_pressing_l_on_the_start_screen_opens_the_task_list`)
+  - [x] T-4: The task list shows the id and title of every saved task, in the order they were saved. (`test_task_list_shows_id_and_title_of_saved_tasks_in_order`)
+  - [x] T-5: With no saved tasks, the task list shows a message saying there are no tasks. (`test_task_list_shows_a_message_when_there_are_no_tasks`, `test_task_list_hides_the_no_tasks_message_when_there_are_tasks`)
+  - [x] T-6: The first task is selected when the task list opens. (`test_task_list_selects_the_first_task_when_it_opens`)
+  - [x] T-7: `↓` and `j` select the next task; `↑` and `k` select the previous one. (`test_task_list_selects_the_next_task_with_key`, `test_task_list_selects_the_previous_task_with_key`)
+  - [x] T-8: Pressing `esc` on the task list goes back to the start screen. (`test_pressing_esc_on_the_task_list_goes_back_to_the_start_screen`)
+  - [x] T-9: Running the `task-manager` command opens the TUI with an empty in-memory repository. (`test_main_runs_the_tui_with_an_empty_in_memory_repository`)
