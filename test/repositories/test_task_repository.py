@@ -87,3 +87,52 @@ def test_save_does_not_modify_the_given_task(repository):
 
     # Assert
     assert task == task_before_saving
+
+
+def test_save_keeps_the_id_of_an_already_saved_task(repository):
+    # Arrange
+    saved_task = repository.save(create_task("Buy milk"))
+    changed_task = replace(saved_task, title="Buy bread")
+
+    # Act
+    resaved_task = repository.save(changed_task)
+
+    # Assert
+    assert resaved_task.id == saved_task.id
+
+
+def test_saved_change_can_be_found_by_its_id(repository):
+    # Arrange
+    saved_task = repository.save(create_task("Buy milk"))
+    changed_task = replace(saved_task, title="Buy bread")
+    repository.save(changed_task)
+
+    # Act
+    found_task = repository.get(saved_task.id)
+
+    # Assert
+    assert found_task == changed_task
+
+
+def test_saving_a_change_keeps_the_task_in_its_original_position(repository):
+    # Arrange
+    first_saved_task = repository.save(create_task("Buy milk"))
+    second_saved_task = repository.save(create_task("Buy bread"))
+    changed_task = replace(first_saved_task, title="Buy eggs")
+    repository.save(changed_task)
+
+    # Act
+    tasks = repository.get_all()
+
+    # Assert
+    assert tasks == [changed_task, second_saved_task]
+
+
+def test_save_rejects_a_task_whose_id_was_never_saved(repository):
+    # Arrange
+    unknown_id = 1
+    task = replace(create_task("Buy milk"), id=unknown_id)
+
+    # Act / Assert
+    with pytest.raises(KeyError):
+        repository.save(task)

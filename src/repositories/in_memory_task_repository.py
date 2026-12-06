@@ -10,10 +10,21 @@ class InMemoryTaskRepository(TaskRepository):
         self._tasks: dict[int, Task] = {}
 
     def save(self, task: Task) -> Task:
+        if task.id is None:
+            return self._add(task)
+        return self._replace(task)
+
+    def _add(self, task: Task) -> Task:
         self._last_id += 1
         saved_task = replace(task, id=self._last_id)
-        self._tasks[saved_task.id] = saved_task
+        self._tasks[self._last_id] = saved_task
         return saved_task
+
+    def _replace(self, task: Task) -> Task:
+        if task.id not in self._tasks:
+            raise KeyError(task.id)
+        self._tasks[task.id] = task
+        return task
 
     def get(self, task_id: int) -> Task | None:
         return self._tasks.get(task_id)
