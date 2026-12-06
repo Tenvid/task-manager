@@ -30,5 +30,4 @@ task = replace(task, title="Buy bread")
 - A domain object cannot be built or changed into an invalid state.
 - Sharing instances is safe. Repositories don't need defensive copies, and what is stored changes only when it is saved.
 - Changing an object means replacing it (`x = replace(x, ...)`) instead of assigning to it.
-- Updating a stored task needs its own repository behaviour: `save` currently always assigns a new id. It is left for a future user story.
-- Pending: `Task` is not frozen yet. That is done in its own user story in the `tasks` lib.
+- Updating a stored task means saving the replaced task: `save` keeps the id of an already saved task (US-repositories-2).
