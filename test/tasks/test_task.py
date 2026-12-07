@@ -1,4 +1,4 @@
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, asdict, fields
 
 import pytest
 
@@ -65,13 +65,59 @@ def test_create_task_with_none_title_raises_type_error():
         create_task(title)
 
 
-@pytest.mark.parametrize(
-    ("field", "value"), [("title", "Buy bread"), ("id", 2)], ids=["title", "id"]
-)
-def test_task_cannot_be_modified_once_built(field, value):
+@pytest.mark.parametrize("field", [f.name for f in fields(Task)])
+def test_task_cannot_be_modified_once_built(field):
     # Arrange
     task = Task(1, "Buy milk")
 
     # Act / Assert
     with pytest.raises(FrozenInstanceError):
-        setattr(task, field, value)
+        setattr(task, field, getattr(task, field))
+
+
+def test_create_task_is_not_completed():
+    # Arrange
+    title = "Buy milk"
+
+    # Act
+    task = create_task(title)
+
+    # Assert
+    assert task.completed is False
+
+
+@pytest.mark.parametrize(
+    "completed", [False, True], ids=["not_completed", "already_completed"]
+)
+def test_complete_returns_a_completed_task(completed):
+    # Arrange
+    task = Task(1, "Buy milk", completed=completed)
+
+    # Act
+    completed_task = task.complete()
+
+    # Assert
+    assert completed_task.completed is True
+
+
+def test_complete_keeps_the_other_fields_of_the_task():
+    # Arrange
+    task = Task(1, "Buy milk")
+
+    # Act
+    completed_task = task.complete()
+
+    # Assert
+    assert asdict(completed_task) == asdict(task) | {"completed": True}
+
+
+def test_complete_does_not_modify_the_original_task():
+    # Arrange
+    task = Task(1, "Buy milk")
+    original_fields = asdict(task)
+
+    # Act
+    task.complete()
+
+    # Assert
+    assert asdict(task) == original_fields

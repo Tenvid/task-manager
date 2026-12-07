@@ -1,10 +1,11 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)
 class Task:
     id: int | None
     title: str
+    completed: bool = False
 
     def __post_init__(self) -> None:
         title = self.title.strip()
@@ -12,6 +13,9 @@ class Task:
             raise ValueError
         # Task is frozen: bypass it once to store the normalised title.
         object.__setattr__(self, "title", title)
+
+    def complete(self) -> Task:
+        return replace(self, completed=True)
 
 
 def create_task(title: str | None) -> Task:
