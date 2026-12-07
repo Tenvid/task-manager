@@ -121,3 +121,40 @@ def test_complete_does_not_modify_the_original_task():
 
     # Assert
     assert asdict(task) == original_fields
+
+
+@pytest.mark.parametrize(
+    "completed", [True, False], ids=["completed", "not_completed"]
+)
+def test_uncomplete_returns_a_not_completed_task(completed):
+    # Arrange
+    task = Task(1, "Buy milk", completed=completed)
+
+    # Act
+    uncompleted_task = task.uncomplete()
+
+    # Assert
+    assert uncompleted_task.completed is False
+
+
+def test_uncomplete_keeps_the_other_fields_of_the_task():
+    # Arrange
+    task = Task(1, "Buy milk", completed=True)
+
+    # Act
+    uncompleted_task = task.uncomplete()
+
+    # Assert
+    assert asdict(uncompleted_task) == asdict(task) | {"completed": False}
+
+
+def test_uncomplete_does_not_modify_the_original_task():
+    # Arrange
+    task = Task(1, "Buy milk", completed=True)
+    original_fields = asdict(task)
+
+    # Act
+    task.uncomplete()
+
+    # Assert
+    assert asdict(task) == original_fields

@@ -18,3 +18,9 @@
   - [x] T-4: Completing a task does not modify the original task. (`test_complete_does_not_modify_the_original_task`)
   - [x] T-5: Completing an already completed task keeps it completed. (`test_complete_returns_a_completed_task[already_completed]`)
   - [x] T-6: `completed` cannot be modified once built. (`test_task_cannot_be_modified_once_built[completed]`)
+
+- [x] US-tasks-4: As a user I want to mark a completed task as not completed so that I can fix a task I completed by mistake.
+  - [x] T-1: Uncompleting a completed task returns a task marked as not completed. (`test_uncomplete_returns_a_not_completed_task[completed]`)
+  - [x] T-2: Uncompleting a task keeps all its other fields. (`test_uncomplete_keeps_the_other_fields_of_the_task`)
+  - [x] T-3: Uncompleting a task does not modify the original task. (`test_uncomplete_does_not_modify_the_original_task`)
+  - [x] T-4: Uncompleting a task that is not completed keeps it not completed. (`test_uncomplete_returns_a_not_completed_task[not_completed]`)

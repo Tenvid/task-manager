@@ -17,6 +17,9 @@ class Task:
     def complete(self) -> Task:
         return replace(self, completed=True)
 
+    def uncomplete(self) -> Task:
+        return replace(self, completed=False)
+
 
 def create_task(title: str | None) -> Task:
     if title is None:
