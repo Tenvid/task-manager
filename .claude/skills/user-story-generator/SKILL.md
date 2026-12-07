@@ -26,12 +26,14 @@ Bad: `As a user I want a button, a login pane and a session handler.` (not speci
 1. **Understand the request.** If the feature is ambiguous, ask the user one short clarifying question before writing anything.
 2. **Find where the US belongs.**
    - Read `us.md` at the project root and every existing `doc/<lib>/us.md`.
-   - If the change modifies an existing lib, the US goes to `doc/<lib>/us.md` with that lib's id.
-   - If the lib does not exist yet (or the lib decision is still pending), the US goes to the root `us.md` with lib id `temp`.
+   - The file depends on the lib you will suggest (step 6); the user confirms or changes it later, in `tdd-test-cycle`.
+   - If the suggested lib exists, the US goes to `doc/<lib>/us.md` with that lib's id.
+   - If the suggested lib does not exist yet, the US goes to the root `us.md` with lib id `temp`.
 3. **Check for redundancy.** Compare against all existing US. If the new one overlaps, tell the user instead of adding it.
 4. **Propose exactly one US.** Never batch several US, even if the feature obviously needs more. Mention that more can follow after this one.
 5. **Write it to the file** (after proposing it, in the same turn) using the format below, as an unchecked item.
-6. **STOP.** This is a mandatory breakpoint ("after defining a US"). Wait for the user to accept, deny or request changes. Do not write tests, do not decide the lib, do not write code.
+6. **Suggest a lib.** Say which lib you think the US belongs to (an existing one or a new one) and why, using the two questions of `.claude/rules/workflow.md`. It is only a suggestion: the decision is the user's and is taken later, in `tdd-test-cycle`.
+7. **STOP.** This is a mandatory breakpoint ("after defining a US"). Wait for the user to accept, deny or request changes. Do not write tests, do not decide the lib, do not write code.
 
 ## File format
 
@@ -77,10 +79,6 @@ Only do this when asked or when the lib has just been created in the current ste
 
 ## Output to the user
 
-Keep it brief:
-
-1. The proposed US (the exact line written).
-2. The file it was written to.
-3. A closing question asking for review (accept / deny / change).
+Read `templates/us-proposal.md` (in this skill's folder) and answer with exactly that structure.
 
 Do not continue to the next workflow step (lib decision, tests, code) until the user explicitly approves the US.
