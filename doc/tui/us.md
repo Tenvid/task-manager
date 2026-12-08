@@ -8,3 +8,15 @@
   - [x] T-7: `↓` and `j` select the next task; `↑` and `k` select the previous one. (`test_task_list_selects_the_next_task_with_key`, `test_task_list_selects_the_previous_task_with_key`)
   - [x] T-8: Pressing `esc` on the task list goes back to the start screen. (`test_pressing_esc_on_the_task_list_goes_back_to_the_start_screen`)
   - [x] T-9: Running the `task-manager` command opens the TUI with an empty in-memory repository. (`test_main_runs_the_tui_with_an_empty_in_memory_repository`)
+
+- [x] US-tui-2: As a user I want to create a task from the task list so that I can add what I have to do without leaving the app.
+  - [x] T-1: Pressing `n` on the task list opens the new task form. (`test_pressing_n_on_the_task_list_opens_the_new_task_form`)
+  - [x] T-2: The form shows the ID field empty and not editable. (`test_new_task_form_shows_an_empty_id_field_that_cannot_be_edited`)
+  - [x] T-3: The form shows an empty title field that has the focus, so the user can type right away. (`test_new_task_form_shows_an_empty_title_field_with_the_focus`)
+  - [x] T-4: Pressing `enter` saves a task with the typed title and goes back to the task list. (`test_pressing_enter_on_the_form_saves_the_task_and_goes_back_to_the_list`)
+  - [x] T-5: After saving, the task list shows the new task at the end, with the id given by the repository. (`test_task_list_shows_the_new_task_at_the_end_after_saving_it`)
+  - [x] T-6: After creating the first task, the task list no longer shows the "No tasks" message. (`test_task_list_hides_the_no_tasks_message_after_creating_the_first_task`)
+  - [x] T-7: Saving with an empty or blank title shows an error, keeps the form open and saves nothing. (`test_saving_the_form_with_an_empty_title_shows_an_error_and_saves_nothing[empty]`, `test_saving_the_form_with_an_empty_title_shows_an_error_and_saves_nothing[blank]`)
+  - [x] T-8: Pressing `esc` on the form goes back to the task list without saving anything. (`test_pressing_esc_on_the_form_goes_back_to_the_list_without_saving`)
+  - [x] T-9: With no saved tasks, the task list message tells the user to press `n` to create one ("No tasks. Press n to create one."). (`test_task_list_shows_a_message_when_there_are_no_tasks`)
+  - [x] T-10: After saving, the new task is selected in the task list. (`test_task_list_selects_the_new_task_after_saving_it`)
