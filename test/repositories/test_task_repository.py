@@ -15,7 +15,7 @@ def repository(request):
 def test_task_repository_cannot_be_instantiated():
     # Act / Assert
     with pytest.raises(TypeError):
-        TaskRepository()
+        TaskRepository()  # pyright: ignore[reportAbstractUsage]
 
 
 def test_save_assigns_an_id_to_the_task(repository):
