@@ -3,13 +3,9 @@ name = "task-manager"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "David Gómez Barberá", email = "dagobar.pk.db@gmail.com" }
-]
+authors = [{ name = "David Gómez Barberá", email = "dagobar.pk.db@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = [
-    "textual==8.2.8",
-]
+dependencies = ["textual==8.2.8"]
 
 [project.scripts]
 task-manager = "task_manager.__main__:main"
@@ -20,8 +16,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "pytest==9.2.0",
-    "pytest-asyncio==1.5.0",
+  "pyright==1.1.414",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.6",
 ]
 
 [tool.pytest.ini_options]
