@@ -357,9 +357,7 @@ def test_search_returns_matching_tasks_in_the_order_they_were_saved(repository):
 
 
 @pytest.mark.parametrize("query", ["", "   "], ids=["empty", "blank"])
-def test_search_with_an_empty_or_blank_query_returns_all_saved_tasks(
-    repository, query
-):
+def test_search_with_an_empty_or_blank_query_returns_all_saved_tasks(repository, query):
     # Arrange
     first_saved_task = repository.save(create_task("comprar pan"))
     second_saved_task = repository.save(create_task("lavar el coche"))

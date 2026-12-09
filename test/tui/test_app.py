@@ -259,7 +259,9 @@ async def test_task_list_hides_the_no_tasks_message_after_creating_the_first_tas
 
 
 @pytest.mark.parametrize("title", ["", "   "], ids=["empty", "blank"])
-async def test_saving_the_form_with_an_empty_title_shows_an_error_and_saves_nothing(title):
+async def test_saving_the_form_with_an_empty_title_shows_an_error_and_saves_nothing(
+    title,
+):
     # Arrange
     repository = InMemoryTaskRepository()
     app = TaskManagerApp(repository)
